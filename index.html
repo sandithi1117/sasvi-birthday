@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sasvi turns One</title>
+<meta name="claude:search" content="An invitation card for a baby girl's first birthday party. Guests tap a pink envelope to open it and see the party date, time and venue, a countdown, and buttons for directions and adding the date to a calendar. Soft pink and gold design with balloons and sparkles, like a digital party invite or e-card.">
+<meta property="og:title" content="You're invited to Sasvi's 1st Birthday!">
+<meta property="og:description" content="Friday, 18th December 2026 · 5.30 pm · Diyamansala Nature Resort, Mathugama">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Pinyon+Script&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, joyful, soft — a baby girl's first birthday
+   IDEA: a real pink envelope that opens to a gold-foil invitation card
+   PICTURE: a bunch of pink & gold balloons over a big gold "1"
+   COLOUR and TYPE: blush ground, rose support, gold accent; Pinyon Script name + Quicksand
+   LAYOUT: one lovely card centred on one screen, envelope cover first */
+:root{color-scheme:light;--bg:#f9dde4;--bg2:#fcecef;--rose:#d9637f;--deep:#7a2a42;--ink:#5a2236;--gold:#c9973a;--gold2:#f2d48a;--card:#fffaf7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 60%,#f3c6d2);color:var(--ink);font:16px/1.55 Quicksand,system-ui,sans-serif;overflow-x:clip;min-height:100svh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;top:-20px;width:8px;height:8px;border-radius:50%;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<style>
+.cover{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:inherit;transition:opacity .7s ease,visibility .7s}
+.cover.gone{opacity:0;visibility:hidden}
+.env{appearance:none;border:0;background:none;padding:0;cursor:pointer;width:min(360px,86vw);text-align:center;color:var(--ink);font:inherit}
+.env svg{width:100%;height:auto;filter:drop-shadow(0 18px 28px rgba(122,42,66,.25));animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:8px;border-radius:12px}
+.env .flap{transform-origin:50% 0;transition:transform .6s ease}
+.cover.opening .flap{transform:scaleY(-1)}
+.tap{margin-top:18px;font-weight:700;letter-spacing:.02em;color:var(--deep)}
+.tap small{display:block;font-weight:500;opacity:.75;font-size:14px}
+</style>
+<div class="cover" id="cover">
+  <button class="env" id="openBtn" aria-label="Open the invitation">
+    <svg viewBox="0 0 300 200" role="img" aria-hidden="true">
+      <defs>
+        <linearGradient id="eb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b9c8"/><stop offset="1" stop-color="#e98aa3"/></linearGradient>
+        <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dfa0"/><stop offset=".5" stop-color="#c9973a"/><stop offset="1" stop-color="#f2d48a"/></linearGradient>
+      </defs>
+      <rect x="10" y="20" width="280" height="170" rx="10" fill="url(#eb)"/>
+      <path d="M10 190 L150 100 L290 190 Z" fill="#f4a9bc"/>
+      <path d="M10 20 L150 120 L290 20 Z" fill="#fbc9d5" class="flap"/>
+      <circle cx="150" cy="112" r="20" fill="url(#gd)"/>
+      <path d="M150 104c-4-6-13-3-11 4 1 4 11 11 11 11s10-7 11-11c2-7-7-10-11-4z" fill="#fffaf7"/>
+    </svg>
+    <div class="tap">You're invited!<small>Tap to open</small></div>
+  </button>
+</div>
+
+<style>
+main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:clamp(20px,5vw,48px) 16px}
+.card{width:min(460px,100%);background:var(--card);border-radius:28px;padding:22px clamp(18px,5vw,34px) 28px;text-align:center;position:relative;box-shadow:0 24px 60px rgba(122,42,66,.22);border:1.5px solid var(--gold2);opacity:0;transform:translateY(40px) scale(.96)}
+.card::before{content:"";position:absolute;inset:9px;border:1px solid var(--gold2);border-radius:21px;pointer-events:none}
+.show .card{animation:rise .9s .15s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.art{width:100%;max-width:300px;height:auto;display:block;margin:0 auto -6px}
+.lead{margin:6px 0 0;font-weight:600;color:var(--rose);font-size:16px}
+h1{font-family:Fredoka,Quicksand,system-ui,sans-serif;font-weight:600;font-size:clamp(60px,17vw,84px);line-height:1.05;letter-spacing:.02em;margin:4px 0 0;color:var(--rose);text-shadow:0 3px 0 var(--gold2)}
+.mute{position:fixed;right:16px;bottom:16px;z-index:4;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gold);background:var(--card);color:var(--deep);font-size:20px;cursor:pointer;box-shadow:0 6px 16px rgba(122,42,66,.2);display:none}
+.mute.on{display:block}
+.mute:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.one{margin:0;font-size:22px;font-weight:700;color:var(--ink)}
+.one b{background:linear-gradient(90deg,#b8862e,#e9c46a,#b8862e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rule{display:flex;align-items:center;gap:10px;margin:18px auto;max-width:260px;color:var(--gold)}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:var(--gold2)}
+</style>
+<main id="main">
+  <article class="card" aria-label="Birthday invitation">
+    <svg class="art" viewBox="0 0 300 210" aria-hidden="true">
+      <defs>
+        <radialGradient id="p1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd6e0"/><stop offset=".6" stop-color="#ef8fa8"/><stop offset="1" stop-color="#d9637f"/></radialGradient>
+        <radialGradient id="p2" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff1f4"/><stop offset=".6" stop-color="#f7c3cf"/><stop offset="1" stop-color="#e8a2b4"/></radialGradient>
+        <radialGradient id="g1" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff3cf"/><stop offset=".55" stop-color="#e9c46a"/><stop offset="1" stop-color="#b8862e"/></radialGradient>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dfa0"/><stop offset=".45" stop-color="#c9973a"/><stop offset=".7" stop-color="#f2d48a"/><stop offset="1" stop-color="#b8862e"/></linearGradient>
+        <g id="bl"><ellipse cx="0" cy="0" rx="26" ry="31"/><path d="M-4 30 L4 30 L0 37 Z"/></g>
+      </defs>
+      <g stroke="#c9973a" stroke-width="1" fill="none" opacity=".7">
+        <path d="M70 88 C80 130 120 150 150 196"/><path d="M110 62 C118 120 140 150 150 196"/>
+        <path d="M190 62 C182 120 160 150 150 196"/><path d="M232 88 C222 130 180 150 150 196"/>
+      </g>
+      <use href="#bl" x="70" y="55" fill="url(#p2)"/>
+      <use href="#bl" x="232" y="55" fill="url(#p2)"/>
+      <use href="#bl" x="110" y="30" fill="url(#g1)"/>
+      <use href="#bl" x="190" y="30" fill="url(#p1)"/>
+      <text x="150" y="182" text-anchor="middle" font-family="Quicksand,sans-serif" font-weight="700" font-size="120" fill="url(#g2)" stroke="#fffaf7" stroke-width="4" paint-order="stroke">1</text>
+      <g fill="#e9c46a"><path d="M40 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M262 130l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M150 8l2 4 4 2-4 2-2 4-2-4-4-2 4-2z"/></g>
+    </svg>
+    <p class="lead">Please join us to celebrate</p>
+    <h1>Sasvi</h1>
+    <p class="one">as she turns <b>one!</b></p>
+    <div class="rule" aria-hidden="true">♥</div>
+
+<style>
+.info{display:grid;gap:12px;text-align:left;margin:0;padding:0;list-style:none}
+.info li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:#fdf0f3;border-radius:16px;padding:10px 14px}
+.info svg{width:40px;height:40px}
+.info span{display:block;font-size:13px;font-weight:600;color:var(--rose)}
+.info strong{display:block;font-size:17px;line-height:1.3;color:var(--ink)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 4px}
+.cd div{background:linear-gradient(160deg,#fff7e3,#f6e2b3);border-radius:14px;padding:8px 2px}
+.cd b{display:block;font-size:24px;line-height:1.1;color:var(--deep);font-variant-numeric:tabular-nums}
+.cd small{font-size:13px;color:#8a5a2a}
+.cdnote{margin:4px 0 0;font-weight:600;color:var(--rose);min-height:1.4em}
+.btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.btns a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:700;text-decoration:none;padding:8px 12px;font-size:15px}
+.btns a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.go{background:var(--rose);color:#fff}
+.cal{background:#fff;color:var(--deep);border:1.5px solid var(--gold)}
+.bye{margin:22px 0 0;font-family:"Pinyon Script",cursive;font-size:28px;color:var(--deep);line-height:1.2}
+@media(max-width:360px){.btns{grid-template-columns:1fr}}
+</style>
+    <ul class="info">
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f7c3cf"/><rect x="11" y="13" width="18" height="16" rx="3" fill="#fff"/><rect x="11" y="13" width="18" height="5" rx="2" fill="#d9637f"/><rect x="15" y="21" width="4" height="3" fill="#c9973a"/></svg>
+        <div><span>Date</span><strong>Friday, 18th December 2026</strong></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f7c3cf"/><circle cx="20" cy="20" r="10" fill="#fff"/><path d="M20 14v6l4 3" stroke="#d9637f" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <div><span>Time</span><strong>5.30 pm onwards</strong></div></li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#f7c3cf"/><path d="M20 10a7 7 0 0 0-7 7c0 6 7 13 7 13s7-7 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="20" cy="17" r="2.8" fill="#d9637f"/></svg>
+        <div><span>Venue</span><strong>Diyamansala Nature Resort, Mathugama</strong></div></li>
+    </ul>
+
+    <div class="cd" id="cd" aria-live="polite">
+      <div><b id="d">–</b><small>days</small></div><div><b id="h">–</b><small>hours</small></div>
+      <div><b id="m">–</b><small>mins</small></div><div><b id="s">–</b><small>secs</small></div>
+    </div>
+    <p class="cdnote" id="cdnote">until the party</p>
+
+    <div class="btns">
+      <a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=Diyamansala+Nature+Resort+Mathugama" target="_blank" rel="noopener">Get directions</a>
+      <a class="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Sasvi%27s+1st+Birthday&amp;dates=20261218T120000Z/20261218T160000Z&amp;location=Diyamansala+Nature+Resort%2C+Mathugama&amp;details=Join+us+to+celebrate+Sasvi+turning+one!" target="_blank" rel="noopener">Add to calendar</a>
+    </div>
+    <p class="bye">Your presence is the best gift</p>
+  </article>
+</main>
+
+<button class="mute" id="mute" aria-label="Pause music">♪</button>
+<script>
+{
+  const cover=document.getElementById('cover'),btn=document.getElementById('openBtn'),main=document.getElementById('main');
+  const open=()=>{cover.classList.add('opening');setTimeout(()=>{cover.classList.add('gone');main.classList.add('show')},550)};
+  btn.addEventListener('click',open);
+
+  /* Music-box 'Happy Birthday' (public-domain tune), synthesised in the browser */
+  const N={C4:261.63,D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33};
+  const tune=[['D4',.75],['D4',.25],['E4',1],['D4',1],['G4',1],['Fs4',2],['D4',.75],['D4',.25],['E4',1],['D4',1],['A4',1],['G4',2],['D4',.75],['D4',.25],['D5',1],['B4',1],['G4',1],['Fs4',1],['E4',2],['C5',.75],['C5',.25],['B4',1],['G4',1],['A4',1],['G4',3]];
+  const beat=.45,loopLen=tune.reduce((a,n)=>a+n[1],0)*beat+2;
+  let ac=null,master=null,timer=null,playing=false;
+  const mb=document.getElementById('mute');
+  const note=(f,t,d)=>{for(const [mul,vol,type] of [[1,.32,'sine'],[2,.08,'triangle'],[4,.03,'sine']]){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f*mul;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+Math.max(d,.5)+.6);o.connect(g).connect(master);o.start(t);o.stop(t+Math.max(d,.5)+.7)}};
+  const playOnce=()=>{let t=ac.currentTime+.1;for(const [n,b] of tune){note(N[n],t,b*beat);t+=b*beat}};
+  const start=()=>{try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.6;master.connect(ac.destination);ac.resume();playOnce();timer=setInterval(playOnce,loopLen*1000);playing=true;mb.textContent='♪';mb.setAttribute('aria-label','Pause music')}catch(e){}};
+  const stop=()=>{clearInterval(timer);if(master)master.disconnect();playing=false;mb.textContent='🔇';mb.setAttribute('aria-label','Play music')};
+  btn.addEventListener('click',()=>{mb.classList.add('on');start()});
+  mb.addEventListener('click',()=>{if(playing)stop();else start()});
+
+  const sky=document.getElementById('sky'),cols=['#e9c46a','#d9637f','#f7c3cf','#fff','#c9973a'];
+  let html='';
+  for(let i=0;i<28;i++){const sz=4+Math.random()*7;html+=`<i style="left:${Math.random()*100}%;width:${sz}px;height:${sz}px;background:${cols[i%cols.length]};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s;border-radius:${i%3?'50%':'2px'}"></i>`}
+  sky.innerHTML=html;
+
+  const party=Date.UTC(2026,11,18,12,0,0); /* 5.30 pm Sri Lanka time */
+  const el=id=>document.getElementById(id),cdNote=el('cdnote'),cd=el('cd');
+  const tick=()=>{
+    const ms=party-Date.now();
+    if(ms<=0){cd.style.display='none';cdNote.textContent=ms>-6*3600e3?'The party is happening now!':'Thank you for celebrating with us!';return}
+    const t=Math.floor(ms/1000);
+    el('d').textContent=Math.floor(t/86400);el('h').textContent=Math.floor(t%86400/3600);
+    el('m').textContent=Math.floor(t%3600/60);el('s').textContent=t%60;
+  };
+  tick();setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
